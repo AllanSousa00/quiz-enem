@@ -1,0 +1,691 @@
+:root {
+  /* Paleta base */
+  --page-light: #ecd45d;
+  --page-dark: #1e2730;
+  --dark-edge-mask-x: 8.8%;
+  --dark-edge-mask-y: 7.6%;
+  --panel-light: rgba(239, 242, 238, 0.92);
+  --panel-dark: rgba(28, 42, 36, 0.92);
+  --ink-light: #3f6a4b;
+  --ink-dark: #eef7ef;
+  --focus: #ffb347;
+  --page-padding: clamp(0.35rem, 1.4vw, 1rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Estrutura principal */
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--page-light);
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  min-height: 100dvh;
+  padding: var(--page-padding);
+  overflow: hidden;
+}
+
+body.dark-theme {
+  background: var(--page-dark);
+}
+
+#app {
+  width: min(
+    1320px,
+    calc(100vw - (var(--page-padding) * 2)),
+    calc((100dvh - (var(--page-padding) * 2)) * 16 / 9)
+  );
+  aspect-ratio: 16 / 9;
+  position: relative;
+  user-select: none;
+}
+
+#app::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+  background:
+    linear-gradient(var(--page-dark), var(--page-dark)) top / 100% var(--dark-edge-mask-y) no-repeat,
+    linear-gradient(var(--page-dark), var(--page-dark)) bottom / 100% var(--dark-edge-mask-y) no-repeat,
+    linear-gradient(var(--page-dark), var(--page-dark)) left / var(--dark-edge-mask-x) 100% no-repeat,
+    linear-gradient(var(--page-dark), var(--page-dark)) right / var(--dark-edge-mask-x) 100% no-repeat,
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0) 48%,
+      rgba(0, 0, 0, 0.28) 74%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+}
+
+body.dark-theme #app::after {
+  opacity: 1;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(8px) scale(0.994);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.screen.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.screen-bg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: filter 0.24s ease;
+}
+
+body.dark-theme .theme-filter {
+  filter: brightness(0.62) saturate(0.82) contrast(1.05);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Base de controles */
+button {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+
+.hotspot {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: transform 0.14s ease, filter 0.18s ease;
+}
+
+.hotspot:hover {
+  transform: scale(1.02);
+}
+
+.hotspot:active {
+  transform: scale(0.98);
+}
+
+.hotspot:focus-visible,
+.top-chip:focus-visible,
+.quiz-option:focus-visible,
+.panel-btn:focus-visible,
+.modal-close:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.top-chip {
+  position: absolute;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(238, 238, 238, 0.9);
+  color: var(--ink-light);
+  font-size: clamp(0.72rem, 1.1vw, 1rem);
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.2s ease;
+}
+
+.top-chip:hover {
+  filter: brightness(1.03);
+}
+
+.top-chip:active {
+  transform: scale(0.98);
+}
+
+body.dark-theme .top-chip {
+  background: rgba(52, 70, 60, 0.92);
+  color: var(--ink-dark);
+}
+
+.top-left {
+  top: 12%;
+  left: 14%;
+}
+
+/* Quiz */
+.quiz-header {
+  position: absolute;
+  left: 17%;
+  top: 21%;
+  width: 66%;
+  min-height: 24%;
+  border-radius: 18px;
+  background: rgba(238, 240, 236, 0.9);
+  color: var(--ink-light);
+  padding: clamp(0.6rem, 1.3vw, 1.1rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+body.dark-theme .quiz-header {
+  background: rgba(38, 53, 45, 0.92);
+  color: var(--ink-dark);
+}
+
+.quiz-meta {
+  margin: 0;
+  font-size: clamp(0.75rem, 1.1vw, 1rem);
+  font-weight: 700;
+}
+
+.quiz-question {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.48vw, 1.35rem);
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.quiz-option {
+  position: absolute;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(238, 238, 238, 0.93);
+  color: #355941;
+  padding: 0 clamp(0.7rem, 1.5vw, 1.4rem);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: clamp(0.72rem, 1.03vw, 1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.16s ease, background-color 0.18s ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.02);
+}
+
+.quiz-option:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.quiz-option.is-entering {
+  animation: option-in 0.28s ease both;
+  animation-delay: var(--delay, 0ms);
+}
+
+body.dark-theme .quiz-option {
+  background: rgba(51, 68, 58, 0.95);
+  color: var(--ink-dark);
+}
+
+.quiz-option .letter {
+  min-width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(76, 120, 88, 0.25);
+  font-weight: 800;
+}
+
+.quiz-option.is-correct {
+  background: rgba(120, 204, 139, 0.94);
+  color: #12361b;
+}
+
+.quiz-option.is-wrong {
+  background: rgba(234, 151, 151, 0.96);
+  color: #4b1515;
+}
+
+body.dark-theme .quiz-option.is-correct {
+  background: rgba(125, 219, 147, 0.96);
+  color: #0f3119;
+}
+
+body.dark-theme .quiz-option.is-wrong {
+  background: rgba(231, 133, 133, 0.96);
+  color: #3f1212;
+}
+
+body.dark-theme .quiz-option.is-correct .letter {
+  background: rgba(24, 94, 39, 0.28);
+}
+
+body.dark-theme .quiz-option.is-wrong .letter {
+  background: rgba(109, 23, 23, 0.25);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-feedback {
+  position: absolute;
+  left: 21%;
+  top: 49%;
+  width: 58%;
+  min-height: 3.2%;
+  margin: 0;
+  text-align: center;
+  color: #ffffff;
+  font-size: clamp(0.72rem, 1.05vw, 0.96rem);
+  font-weight: 800;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.quiz-feedback.show {
+  animation: feedback-in 0.26s ease both;
+}
+
+/* Resultado */
+.result-card {
+  position: absolute;
+  left: 30%;
+  top: 26%;
+  width: 40%;
+  border-radius: 18px;
+  background: var(--panel-light);
+  color: var(--ink-light);
+  padding: clamp(0.8rem, 1.5vw, 1.3rem);
+  text-align: center;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+  transform-origin: center;
+}
+
+.screen.active .result-card {
+  animation: card-in 0.3s ease both;
+}
+
+.result-card h2 {
+  margin: 0 0 0.75rem;
+}
+
+.result-card p {
+  margin: 0.5rem 0;
+  font-size: clamp(0.84rem, 1.2vw, 1.05rem);
+}
+
+body.dark-theme .result-card {
+  background: var(--panel-dark);
+  color: var(--ink-dark);
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.panel-btn {
+  border: 0;
+  border-radius: 12px;
+  background: rgba(90, 142, 101, 0.95);
+  color: #eff6ef;
+  font-size: clamp(0.84rem, 1.08vw, 0.98rem);
+  font-weight: 700;
+  padding: 0.6rem 0.8rem;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.16s ease;
+}
+
+.panel-btn:hover {
+  filter: brightness(1.06);
+}
+
+.panel-btn:active {
+  transform: scale(0.985);
+}
+
+body.dark-theme .panel-btn {
+  background: rgba(126, 186, 143, 0.9);
+  color: #153320;
+}
+
+.settings-status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 13%;
+  margin: 0;
+  text-align: center;
+  color: #ffffff;
+  font-size: clamp(0.72rem, 1vw, 0.9rem);
+  font-weight: 800;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.16s ease;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(18, 25, 21, 0.48);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 30;
+}
+
+.modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: min(680px, 92vw);
+  border-radius: 22px;
+  background: rgba(245, 245, 240, 0.97);
+  color: var(--ink-light);
+  padding: clamp(1rem, 2vw, 1.6rem);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+}
+
+body.dark-theme .modal-card {
+  background: rgba(29, 42, 36, 0.97);
+  color: var(--ink-dark);
+}
+
+.modal-card h2,
+.modal-card h3,
+.modal-card p {
+  margin-top: 0;
+}
+
+.modal-card h2 {
+  margin-bottom: 0.85rem;
+  font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+}
+
+.modal-card h3 {
+  margin-bottom: 0.55rem;
+  font-size: clamp(0.95rem, 1.5vw, 1.12rem);
+}
+
+.modal-card p {
+  margin-bottom: 0.75rem;
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  line-height: 1.5;
+}
+
+.modal-close {
+  border: 0;
+  border-radius: 999px;
+  background: rgba(90, 142, 101, 0.95);
+  color: #eff6ef;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+  margin-bottom: 0.95rem;
+  transition: transform 0.14s ease, filter 0.16s ease;
+}
+
+.modal-close:hover {
+  filter: brightness(1.05);
+}
+
+.modal-close:active {
+  transform: scale(0.985);
+}
+
+body.dark-theme .modal-close {
+  background: rgba(126, 186, 143, 0.9);
+  color: #153320;
+}
+
+/* Áreas clicáveis dos layouts */
+.pos-home-start {
+  left: 38.8%;
+  top: 52.8%;
+  width: 22.2%;
+  height: 10%;
+}
+
+.pos-home-about {
+  left: 38.8%;
+  top: 65.6%;
+  width: 22.2%;
+  height: 10%;
+}
+
+.pos-home-gear,
+.pos-select-gear {
+  top: 13.8%;
+  right: 12%;
+  width: 6%;
+  height: 10%;
+  border-radius: 50%;
+}
+
+.pos-option-left,
+.pos-option-right {
+  width: 36%;
+  height: 13%;
+  top: 42%;
+}
+
+.pos-option-left {
+  left: 13.5%;
+}
+
+.pos-option-right {
+  left: 54.8%;
+}
+
+.pos-option-bottom {
+  width: 28%;
+  height: 13%;
+  top: 63.4%;
+  left: 37.2%;
+}
+
+.pos-options-gear {
+  top: 17.7%;
+  right: 12.3%;
+  width: 7.3%;
+  height: 13.2%;
+  border-radius: 50%;
+}
+
+.pos-subject-portugues,
+.pos-subject-matematica,
+.pos-subject-ciencias,
+.pos-subject-historia,
+.pos-subject-geografia,
+.pos-subject-filosofia {
+  width: 30.1%;
+  height: 12.9%;
+}
+
+.pos-subject-portugues {
+  left: 13.7%;
+  top: 19%;
+}
+
+.pos-subject-historia {
+  left: 54.7%;
+  top: 19%;
+}
+
+.pos-subject-matematica {
+  left: 13.7%;
+  top: 35.9%;
+}
+
+.pos-subject-geografia {
+  left: 54.7%;
+  top: 35.9%;
+}
+
+.pos-subject-ciencias {
+  left: 13.7%;
+  top: 52.9%;
+}
+
+.pos-subject-filosofia {
+  left: 54.7%;
+  top: 52.9%;
+}
+
+.pos-subject-sociologia {
+  width: 28%;
+  height: 12.9%;
+  left: 37.1%;
+  top: 69.8%;
+}
+
+.pos-settings-back {
+  top: 14%;
+  left: 12.2%;
+  width: 8.3%;
+  height: 11%;
+}
+
+.pos-settings-sound {
+  left: 38.5%;
+  top: 31.4%;
+  width: 23%;
+  height: 9.8%;
+}
+
+.pos-settings-theme {
+  left: 38.5%;
+  top: 47%;
+  width: 23%;
+  height: 9.8%;
+}
+
+.pos-settings-exit {
+  left: 38.5%;
+  top: 62.6%;
+  width: 23%;
+  height: 9.8%;
+}
+
+.pos-left-top,
+.pos-right-top,
+.pos-left-bottom,
+.pos-right-bottom {
+  width: 30.5%;
+  height: 11%;
+}
+
+.pos-left-top {
+  left: 16.1%;
+  top: 56.5%;
+}
+
+.pos-left-bottom {
+  left: 16.1%;
+  top: 71.2%;
+}
+
+.pos-right-top {
+  left: 55.2%;
+  top: 56.5%;
+}
+
+.pos-right-bottom {
+  left: 55.2%;
+  top: 71.2%;
+}
+
+@media (max-width: 860px) {
+  .quiz-header {
+    left: 12%;
+    width: 76%;
+    top: 20.5%;
+  }
+
+  .quiz-feedback {
+    left: 15%;
+    width: 70%;
+  }
+
+  .result-card {
+    left: 15%;
+    width: 70%;
+    top: 24%;
+  }
+
+  .top-left {
+    left: 9%;
+  }
+}
+
+@keyframes option-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@supports not (height: 100dvh) {
+  body {
+    min-height: 100vh;
+  }
+
+  #app {
+    width: min(
+      1320px,
+      calc(100vw - (var(--page-padding) * 2)),
+      calc((100vh - (var(--page-padding) * 2)) * 16 / 9)
+    );
+  }
+}

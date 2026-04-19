@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz ENEM</title>
+  <link rel="stylesheet" href="fonte/css/estilos.css">
+</head>
+<body>
+  <main id="app" aria-live="polite">
+    <section id="screen-home" class="screen active" data-screen="home">
+      <img class="screen-bg theme-filter" src="recursos/home.png" alt="">
+      <div class="layer">
+        <button id="btn-home-start" class="hotspot pos-home-start" type="button" title="Iniciar quiz" aria-label="Iniciar quiz"></button>
+        <button id="btn-home-about" class="hotspot pos-home-about" type="button" title="Abrir informações do projeto" aria-label="Abrir informações do projeto"></button>
+        <button id="btn-home-settings" class="hotspot pos-home-gear" type="button" title="Abrir configurações" aria-label="Abrir configurações"></button>
+      </div>
+    </section>
+
+    <section id="screen-options" class="screen" data-screen="options">
+      <img class="screen-bg theme-filter" src="recursos/options.png" alt="">
+      <div class="layer">
+        <button id="btn-option-subject" class="hotspot pos-option-left" type="button" title="Escolher matéria" aria-label="Escolher matéria"></button>
+        <button id="btn-option-all" class="hotspot pos-option-right" type="button" title="Tudo misturado" aria-label="Tudo misturado"></button>
+        <button id="btn-option-back" class="hotspot pos-option-bottom" type="button" title="Voltar" aria-label="Voltar"></button>
+        <button id="btn-options-gear" class="hotspot pos-options-gear" type="button" title="Abrir configurações" aria-label="Abrir configurações"></button>
+      </div>
+    </section>
+
+    <section id="screen-subjects" class="screen" data-screen="subjects">
+      <img class="screen-bg theme-filter" src="recursos/subjects.png" alt="">
+      <div class="layer">
+        <button id="btn-subjects-back" class="top-chip top-left" type="button">Início</button>
+        <button id="btn-subject-portugues" class="hotspot pos-subject-portugues" type="button" title="Português" aria-label="Português"></button>
+        <button id="btn-subject-matematica" class="hotspot pos-subject-matematica" type="button" title="Matemática" aria-label="Matemática"></button>
+        <button id="btn-subject-ciencias" class="hotspot pos-subject-ciencias" type="button" title="Ciências" aria-label="Ciências"></button>
+        <button id="btn-subject-historia" class="hotspot pos-subject-historia" type="button" title="História" aria-label="História"></button>
+        <button id="btn-subject-geografia" class="hotspot pos-subject-geografia" type="button" title="Geografia" aria-label="Geografia"></button>
+        <button id="btn-subject-filosofia" class="hotspot pos-subject-filosofia" type="button" title="Filosofia" aria-label="Filosofia"></button>
+        <button id="btn-subject-sociologia" class="hotspot pos-subject-sociologia" type="button" title="Sociologia" aria-label="Sociologia"></button>
+      </div>
+    </section>
+
+    <section id="screen-select" class="screen" data-screen="select">
+      <img class="screen-bg theme-filter" src="recursos/menu-quiz.png" alt="">
+      <div class="layer">
+        <button id="btn-quiz-menu" class="top-chip top-left" type="button">Menu</button>
+        <button id="btn-select-gear" class="hotspot pos-select-gear" type="button" title="Abrir configurações" aria-label="Abrir configurações"></button>
+
+        <div id="quiz-header" class="quiz-header">
+          <p id="quiz-meta" class="quiz-meta"></p>
+          <p id="quiz-question" class="quiz-question"></p>
+        </div>
+
+        <button class="quiz-option pos-left-top" data-option-index="0" type="button" title="Alternativa 1" aria-label="Alternativa 1"></button>
+        <button class="quiz-option pos-right-top" data-option-index="1" type="button" title="Alternativa 2" aria-label="Alternativa 2"></button>
+        <button class="quiz-option pos-left-bottom" data-option-index="2" type="button" title="Alternativa 3" aria-label="Alternativa 3"></button>
+        <button class="quiz-option pos-right-bottom" data-option-index="3" type="button" title="Alternativa 4" aria-label="Alternativa 4"></button>
+        <p id="quiz-feedback" class="quiz-feedback"></p>
+      </div>
+    </section>
+
+    <section id="screen-settings" class="screen" data-screen="settings">
+      <img id="settings-bg" class="screen-bg theme-filter" src="recursos/settings-default.png" alt="">
+      <div class="layer">
+        <button id="btn-settings-back" class="hotspot pos-settings-back" type="button" title="Voltar" aria-label="Voltar"></button>
+        <button id="btn-toggle-sound" class="hotspot pos-settings-sound" type="button" title="Alternar som" aria-label="Alternar som"></button>
+        <button id="btn-toggle-theme" class="hotspot pos-settings-theme" type="button" title="Alternar tema" aria-label="Alternar tema"></button>
+        <button id="btn-settings-exit" class="hotspot pos-settings-exit" type="button" title="Sair para o menu" aria-label="Sair para o menu"></button>
+        <p id="settings-status" class="settings-status"></p>
+      </div>
+    </section>
+
+    <section id="screen-result" class="screen" data-screen="result">
+      <img class="screen-bg theme-filter" src="recursos/home.png" alt="">
+      <div class="layer">
+        <div class="result-card">
+          <h2>Resultado</h2>
+          <p id="result-mode"></p>
+          <p id="result-score"></p>
+          <p id="result-note"></p>
+          <div class="result-actions">
+            <button id="btn-result-replay" class="panel-btn" type="button">Jogar novamente</button>
+            <button id="btn-result-select" class="panel-btn" type="button">Escolher outro quiz</button>
+            <button id="btn-result-home" class="panel-btn" type="button">Voltar ao início</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="about-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true">
+    <div class="modal-card">
+      <button id="btn-about-close" class="modal-close" type="button" aria-label="Fechar painel">Fechar</button>
+      <h2 id="about-title">Sobre o projeto</h2>
+      <p>
+        O Quiz ENEM foi desenvolvido como apoio aos estudos, com perguntas objetivas separadas por
+        disciplina e um modo embaralhado para revisão geral.
+      </p>
+      <h3>Privacidade e dados salvos</h3>
+      <p>
+        O jogo funciona localmente no navegador e não envia respostas para servidores externos.
+      </p>
+      <p>
+        Apenas preferências simples ficam salvas no navegador, como som, tema e histórico das
+        questões já exibidas, para evitar repetição nas próximas partidas.
+      </p>
+      <p>
+        Se quiser limpar esses dados, basta apagar o armazenamento do navegador usado para abrir o
+        projeto.
+      </p>
+    </div>
+  </div>
+
+  <script src="dados/perguntas.js"></script>
+  <script src="fonte/js/jogo.js"></script>
+</body>
+</html>
