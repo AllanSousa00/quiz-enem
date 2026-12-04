@@ -78,3 +78,7 @@ As questões ficam em `jogo/dados/perguntas.js`.
 - Não há login, servidor ou banco de dados externo.
 - As preferências de som, tema e histórico simples ficam salvas apenas no navegador do usuário.
 - Para manter o projeto funcionando, não renomeie as pastas `dados`, `fonte` e `recursos`.
+
+## Créditos, licenças e políticas
+
+Consulte [CREDITOS_E_DIREITOS.md](CREDITOS_E_DIREITOS.md) para créditos, autoria, termos dos recursos de terceiros e observações sobre direitos de uso.
